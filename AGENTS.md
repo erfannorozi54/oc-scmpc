@@ -50,6 +50,18 @@ Implement a simplified **longitudinal SCMPC** project from the proposal, based o
 - Do not submit/publish coursework outcomes without full instructor coordination.
 - Keep statements traceable to simulation results and cited references.
 
+## Submission Structure and Constraints
+- The written project package must contain exactly these folders:
+- `Proposal/`: include the project proposal PDF.
+- `References/`: include research references; the primary reference must be uploaded with filename `MainRef` (keep original extension as needed).
+- `Report/`: include only the final report PDF (no Word/LaTeX source submission required).
+- `Codes/`: include all simulation/code files required to run results.
+- Code in `Codes/` must be executable by evaluators without errors.
+- Include all runtime dependencies/files needed by the code alongside the project (do not rely on missing local files).
+- Do not use absolute paths tied to a personal machine.
+- Do not rely on private/unavailable libraries unless they are included and runnable.
+- Reported results must be reproducible and verifiable from the provided code.
+
 ## Recommended Tech Stack (Summary)
 - Language/runtime: `Python 3.12`.
 - Core optimization framework: `CasADi` (primary).
