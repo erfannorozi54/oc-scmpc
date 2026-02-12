@@ -1,0 +1,5 @@
+Longitudinal Vehicle Modeling
+Sampling time (dt): 0.2
+Horizon steps: 32
+Final state [p,v,a]: [166.837333, 28.48, -1.6]
+Violations: {'v': 0, 'a': 0, 'j': 0}

@@ -1,0 +1,7 @@
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Starting open-loop longitudinal jerk simulation with 32 control steps.
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Longitudinal jerk model open-loop demo
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | dt = 0.20 s, horizon steps = 32
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Final state [p, v, a] = [166.8373, 28.48, -1.6]
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Limit violations = {'v': 0, 'a': 0, 'j': 0}
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Saved trajectory: Codes/results/longitudinal_jerk_open_loop_trajectory.csv
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Saved summary: Codes/results/longitudinal_jerk_open_loop_summary.txt

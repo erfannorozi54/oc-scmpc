@@ -1,0 +1,17 @@
+Adaptive Risk-Aware Scenario Weighting Analysis
+Controllers: Fixed-Weight SCMPC vs Adaptive-Weight SCMPC
+Sampling time (dt): 0.2
+Prediction horizon: 15
+Simulation steps: 90
+
+Adaptive minus fixed deltas:
+- min_safety_margin [m] = 1.406523
+- safety_violations [count] = -8.000000
+- rms_jerk [m/s^3] = -1.143196
+- mean_control_effort_j2 = -4.493971
+- velocity_rmse [m/s] = 0.127794
+
+Saved metrics table: Codes/results/adaptive_risk_weighting_metrics.csv
+Saved comparison table: Codes/results/adaptive_risk_weighting_comparison.csv
+Saved timeseries plot: Codes/results/adaptive_risk_weighting_timeseries.png
+Saved bar plot: Codes/results/adaptive_risk_weighting_metric_bars.png

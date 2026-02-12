@@ -3,34 +3,6 @@
 ## Main Objective
 Implement a simplified **longitudinal SCMPC** project from the proposal, based on the ECC 2024 reference paper, for safe highway following under uncertainty.
 
-## Proposal Tasks (Explicit)
-1. **Task 1: Longitudinal Vehicle Modeling**
-- Implement a discrete-time longitudinal jerk model for the ego vehicle.
-- State must include: longitudinal position, velocity, acceleration.
-- Control action must be longitudinal jerk.
-- Model should support smooth and comfortable motion.
-
-2. **Task 2: Simplified Scenario-Based MPC**
-- Implement SCMPC with exactly two lead-vehicle scenarios from the proposal:
-- Scenario A: lead vehicle keeps its current estimated speed.
-- Scenario B (worst case): lead vehicle brakes with maximum deceleration.
-- Enforce safety constraints for both scenarios in optimization.
-- Preserve worst-case safety logic so the controller always keeps a collision-avoidance option.
-
-3. **Task 3: Safety vs Comfort Trade-off Analysis**
-- Compare baseline MPC and SCMPC under the same simulation settings.
-- Tune and study cost weights (`Q`, `R`).
-- Report how worst-case safety constraints affect:
-- smoothness (acceleration/jerk variation),
-- conservativeness,
-- overall tracking/control performance.
-
-4. **Task 4 (Innovative): Adaptive Risk-Aware Scenario Weighting**
-- Extend SCMPC by making scenario weights time-varying instead of fixed.
-- Increase the worst-case scenario weight when time headway or safety margin decreases; reduce it when traffic is clearly safe.
-- Keep hard safety constraints active at all times; adaptation only changes optimization emphasis, not safety validity.
-- Evaluate whether adaptive weighting improves comfort and efficiency while preserving safety compared with fixed-weight SCMPC.
-
 ## Non-Negotiable Rules
 - Use receding-horizon MPC (solve each step, apply first input).
 - Respect bounds on velocity, acceleration, and jerk.
@@ -75,3 +47,8 @@ Implement a simplified **longitudinal SCMPC** project from the proposal, based o
 - Preferred invocation examples:
 - `~/.virtualenvs/CasADi/bin/python your_script.py`
 - `~/.virtualenvs/CasADi/bin/python -m pytest`
+
+
+## Important codes file naming consideration
+- Name the codes files and the results plot and all outputs based on waht they do and the proposal
+- Do not use task_NUM in the codes file, results, and outputs

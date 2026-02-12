@@ -1,0 +1,63 @@
+2026-02-12 15:45:07 | INFO | scmpc_longitudinal.__main__ | Starting adaptive risk-aware weighting analysis.
+2026-02-12 15:45:07 | INFO | scmpc_longitudinal.__main__ | Running controller 'two_scenario_scmpc'.
+2026-02-12 15:45:07 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.015 min_margin=-0.183 infeasible_steps=0
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Running controller 'adaptive_two_scenario_scmpc'.
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=adaptive_two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:45:09 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=adaptive_two_scenario_scmpc min_gap=9.652 min_margin=1.224 infeasible_steps=0
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Adaptive risk-aware weighting analysis complete.
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Saved metrics: Codes/results/adaptive_risk_weighting_metrics.csv
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Saved comparison: Codes/results/adaptive_risk_weighting_comparison.csv
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Saved summary: Codes/results/adaptive_risk_weighting_summary.txt
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Saved plot: Codes/results/adaptive_risk_weighting_timeseries.png
+2026-02-12 15:45:10 | INFO | scmpc_longitudinal.__main__ | Saved plot: Codes/results/adaptive_risk_weighting_metric_bars.png

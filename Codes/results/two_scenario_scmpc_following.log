@@ -1,0 +1,242 @@
+2026-02-12 15:44:23 | INFO | scmpc_longitudinal.__main__ | Starting two-scenario SCMPC following simulation.
+2026-02-12 15:44:23 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.015 min_margin=-0.183 infeasible_steps=0
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Two-scenario SCMPC following demo
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | dt=0.20s, horizon=15, steps=90
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Final ego state [p,v,a]=[231.9847, 0.0128, -0.01]
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Final lead state [p,v,a]=[239.0, 0.0, -4.5]
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Min true distance gap=7.015 m
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Min nominal required gap=tau*v+d0 => 7.015 m
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Safety margin min(gap-safe_req)=-0.183 m
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Infeasible fallback steps=0
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Control effort mean(j^2)=6.4370
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Saved ego trajectory: Codes/results/two_scenario_scmpc_following_ego_trajectory.csv
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Saved lead trajectory: Codes/results/two_scenario_scmpc_following_lead_trajectory.csv
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Saved jerk sequence: Codes/results/two_scenario_scmpc_following_jerk_sequence.csv
+2026-02-12 15:44:25 | INFO | scmpc_longitudinal.__main__ | Saved summary: Codes/results/two_scenario_scmpc_following_summary.txt
+2026-02-12 15:45:07 | INFO | scmpc_longitudinal.__main__ | Starting two-scenario SCMPC following simulation.
+2026-02-12 15:45:07 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:07 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed (Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.); applying safe fallback.
+2026-02-12 15:45:08 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.015 min_margin=-0.183 infeasible_steps=0
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Two-scenario SCMPC following demo
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | dt=0.20s, horizon=15, steps=90
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Final ego state [p,v,a]=[231.9847, 0.0128, -0.01]
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Final lead state [p,v,a]=[239.0, 0.0, -4.5]
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Min true distance gap=7.015 m
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Min nominal required gap=tau*v+d0 => 7.015 m
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Safety margin min(gap-safe_req)=-0.183 m
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Infeasible fallback steps=0
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Control effort mean(j^2)=6.4370
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Saved ego trajectory: Codes/results/two_scenario_scmpc_following_ego_trajectory.csv
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Saved lead trajectory: Codes/results/two_scenario_scmpc_following_lead_trajectory.csv
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Saved jerk sequence: Codes/results/two_scenario_scmpc_following_jerk_sequence.csv
+2026-02-12 15:45:08 | INFO | scmpc_longitudinal.__main__ | Saved summary: Codes/results/two_scenario_scmpc_following_summary.txt

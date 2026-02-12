@@ -1,0 +1,11 @@
+Simplified Two-Scenario SCMPC
+Sampling time (dt): 0.2
+Prediction horizon: 15
+Simulation steps: 90
+Final ego state [p,v,a]: [231.984688, 0.012757, -0.009966]
+Final lead state [p,v,a]: [239.0, 0.0, -4.5]
+Min gap [m]: 7.015312
+Min required gap [m]: 7.015308
+Min safety margin [m]: -0.182586
+Infeasible fallback steps: 0
+Mean jerk^2: 6.437013

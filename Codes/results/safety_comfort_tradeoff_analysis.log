@@ -1,0 +1,1354 @@
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Starting safety-comfort trade-off analysis.
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Evaluating weight profile 'balanced' (q_v=1.000, q_a=0.350, q_j=0.200).
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Running controller 'baseline_mpc' for profile 'balanced'.
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=baseline_mpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=33 time=6.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=34 time=6.800; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=35 time=7.000; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=36 time=7.200; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=38 time=7.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=41 time=8.200; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=42 time=8.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=47 time=9.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=48 time=9.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=49 time=9.800; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=baseline_mpc min_gap=7.015 min_margin=-0.181 infeasible_steps=10
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.__main__ | Running controller 'two_scenario_scmpc' for profile 'balanced'.
+2026-02-12 15:44:24 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:25 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:25 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.015 min_margin=-0.183 infeasible_steps=0
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.__main__ | Evaluating weight profile 'comfort_priority' (q_v=0.800, q_a=0.800, q_j=0.600).
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.__main__ | Running controller 'baseline_mpc' for profile 'comfort_priority'.
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=baseline_mpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=34 time=6.800; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=35 time=7.000; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=36 time=7.200; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=37 time=7.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=38 time=7.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=39 time=7.800; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=42 time=8.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=43 time=8.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=48 time=9.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=49 time=9.800; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=baseline_mpc min_gap=7.012 min_margin=-0.344 infeasible_steps=10
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.__main__ | Running controller 'two_scenario_scmpc' for profile 'comfort_priority'.
+2026-02-12 15:44:26 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:26 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:26 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.012 min_margin=-0.345 infeasible_steps=0
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.__main__ | Evaluating weight profile 'tracking_priority' (q_v=2.200, q_a=0.200, q_j=0.080).
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.__main__ | Running controller 'baseline_mpc' for profile 'tracking_priority'.
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=baseline_mpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=37 time=7.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=38 time=7.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=41 time=8.200; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=42 time=8.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=47 time=9.400; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Controller solve failed at step=48 time=9.600; applying jerk fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 194, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/following_experiments.py", line 158, in run_following_experiment
+    sol = controller.solve(x0=x_ego, v_ref=config.v_ref, p_lead_a=p_a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 197, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'baseline_mpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=baseline_mpc min_gap=7.012 min_margin=-0.125 infeasible_steps=6
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.__main__ | Running controller 'two_scenario_scmpc' for profile 'tracking_priority'.
+2026-02-12 15:44:27 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Running following experiment: controller=two_scenario_scmpc, dt=0.200, horizon=15, steps=90
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:27 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:27 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:28 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:28 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:28 | ERROR | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | TwoScenarioSCMPC solver failed; applying safe fallback.
+Traceback (most recent call last):
+  File "/media/erfan/New Volume/Master/fifth semister/Optimal Control/Project/Codes/src/scmpc_longitudinal/two_scenario_scmpc.py", line 329, in solve
+    sol = self._solver(x0=self._w0, p=p, lbg=self._lbg, ubg=self._ubg)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 24049, in __call__
+    return self.call(kwargs)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/erfan/.virtualenvs/CasADi/lib/python3.12/site-packages/casadi/casadi.py", line 20698, in call
+    return _casadi.Function_call(self, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:1466:
+Error in Function::call for 'scmpc' [Sqpmethod] at .../casadi/core/function.cpp:362:
+Error in Function::operator() for 'qpsol' [QpoasesInterface] at .../casadi/core/function.cpp:1547:
+.../casadi/core/conic.cpp:558: conic process failed. Set 'error_on_fail' option to false to ignore this error.
+2026-02-12 15:44:28 | WARNING | scmpc_longitudinal.src.scmpc_longitudinal.two_scenario_scmpc | Using fail-safe fallback solution with constant jerk -6.000
+2026-02-12 15:44:28 | INFO | scmpc_longitudinal.src.scmpc_longitudinal.following_experiments | Experiment complete: controller=two_scenario_scmpc min_gap=7.012 min_margin=-0.123 infeasible_steps=0
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Safety vs comfort trade-off analysis complete.
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Saved metrics: Codes/results/safety_comfort_tradeoff_metrics.csv
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Saved comparison: Codes/results/safety_comfort_tradeoff_comparison.csv
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Saved summary: Codes/results/safety_comfort_tradeoff_summary.txt
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Saved plot: Codes/results/safety_comfort_tradeoff_balanced_timeseries.png
+2026-02-12 15:44:29 | INFO | scmpc_longitudinal.__main__ | Saved plot: Codes/results/safety_comfort_tradeoff_metric_bars.png
