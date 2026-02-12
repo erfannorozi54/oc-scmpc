@@ -1,7 +1,7 @@
 # Project Agent Guide
 
 ## Main Objective
-Implement a simplified **longitudinal SCMPC** project from the proposal, based on the ECC 2024 reference paper, for safe highway following under uncertainty.
+Implement **longitudinal SCMPC** project from the proposal, based on the ECC 2024 reference paper, for safe highway following under uncertainty. Use the paper pdf and text files as source of information.
 
 ## Non-Negotiable Rules
 - Use receding-horizon MPC (solve each step, apply first input).
@@ -47,7 +47,6 @@ Implement a simplified **longitudinal SCMPC** project from the proposal, based o
 - Preferred invocation examples:
 - `~/.virtualenvs/CasADi/bin/python your_script.py`
 - `~/.virtualenvs/CasADi/bin/python -m pytest`
-
 
 ## Important codes file naming consideration
 - Name the codes files and the results plot and all outputs based on waht they do and the proposal
