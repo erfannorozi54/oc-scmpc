@@ -1,0 +1,1544 @@
+2024 European Control Conference (ECC)
+June 25-28, 2024. Stockholm, Sweden
+
+Interaction-aware Traffic Prediction and Scenario-based Model
+Predictive Control for Autonomous Vehicles on Highways*
+Xiaorong Zhang1 , Sahar Zeinali1 , and Georg Schildbach1
+Abstract— This paper addresses the problem of traffic prediction and control of autonomous vehicles on highways. A
+modified Interacting Multiple Model Kalman filter algorithm
+is applied to predict the motion behavior of the traffic participants by considering their interactions. A scenario generation
+component is used to produce plausible scenarios of the vehicles
+based on the predicted information. A novel integrated decisionmaking and control system is proposed by applying a Scenariobased Model Predictive Control approach. The designed controller considers safety, driving comfort, and traffic rules. The
+recursive feasibility of the controller is guaranteed under the
+inclusion of the ‘worst case’ as an additional scenario to obtain
+safe inputs. Finally, the proposed scheme is evaluated using
+the HighD dataset. Simulation results indicate that the vehicle
+performs safe maneuvers in different traffic situations under
+the designed control framework.
+
+I. INTRODUCTION
+A. Motivation
+Designing control systems for autonomous vehicles on
+highways has been extensively studied in recent decades.
+These systems primarily aim to safely control the ego vehicle
+(EV) by predicting the motion states of the surrounding target
+vehicles (TVs) [1]. The predicted states are usually uncertain,
+so generating safe, comfortable, energy-efficient, and realtime capable control strategies is challenging.
+B. Literature Review
+Interaction-aware motion prediction is widely investigated
+since it can represent realistic traffic scenarios, and controlling the EV under interaction-aware scenarios makes the
+EV safer [2]. Model Predictive Control (MPC) has been
+extensively applied to control the EV based on the predicted
+motions of TVs [3]. The predictions can be used to formulate
+explicit constraints within the MPC to compute collision-free
+EV actions. As a variant of Stochastic MPC, Scenario-based
+MPC (SCMPC) has been successfully implemented in various highway traffic conditions, as it is easily compatible with
+the traffic prediction component and can handle uncertainty
+using limited scenarios [4]. To model the interaction between
+vehicles over the MPC prediction horizon, the EV’s motion
+is modeled as a stochastic process, and the mode transition is
+modeled as a Markov chain in [5] [6]. The transition model
+is either learned or estimated using the previous EV and
+TVs measurements. A stochastic safety guarantee for the
+EV is introduced in [7] based on the TVs’ motion behavior,
+*This work was supported by the Deutsche Forschungsgemeinschaft
+(DFG, German Research Foundation) – project number 460891204.
+1 Institute for electrical engineering in Medicine,University of luebeck,
+Luebeck, Germany {xiaorong.zhang, sahar.zeinali,
+
+georg.schildbach}@uni-luebeck.de
+Copyright ©2024 EUCA
+
+where a set of possible TV trajectories is obtained by training
+the predictive model in a given scenario. A Branch MPC is
+proposed in [8], where a scenario tree and a trajectory tree
+are applied to represent the possible motion behavior of the
+EV and TVs. The branch probability of two trees influences
+each other based on their interactions. In another approach,
+a trajectory prediction method is represented by learning the
+fused EV and TVs model considering their inner influence
+inside MPC [9].
+Safety is one of the most critical aspects of controlling the
+EV. This feature becomes more challenging in emergency
+scenarios, e.g., unexpected deceleration of the leading vehicle (LV) or a sudden cut-in of a TV. These circumstances
+are identified as a safety-critical-event (SCE), where the EV
+immediately brakes against the crash, which may lead to a
+deceleration until a standstill [10]. Adaptive Cruise Control
+(ACC) is a helpful tool for solving SCEs, where the EV
+reacts based on information about the LV. However, a large
+time headway in this algorithm may lead to over-conservative
+actions [11]. A safety controller is proposed based on ACC
+in [12], where the EV uses a predefined deceleration profile.
+Another representative solution to SCEs is the rigorous
+formalizing mathematical model of Responsibility-SensitiveSafety. In this model, a safety distance is defined by assuming
+a ‘worst case’ scenario, and the EV responds to an SCE by
+decelerating at a predefined rate without full braking. This
+approach might be sensitive to the parameter design, and the
+subtle change of the parameter set might lead to a different
+decision strategy [13].
+C. Contribution
+Considering vehicles’ interaction and generating traffic
+scenarios within MPC make the problem complicated and
+computationally costly. To solve this challenge, we apply
+a computation-efficient Interacting Multiple Model Kalman
+filter (IMM-KF) to produce possible interaction-aware scenarios [14]. Then, the scenarios obtained are considered
+in SCMPC to compute collision-free actions for the EV.
+Moreover, two control modes, i.e., ‘lane-keeping’ and ‘lanechange’, are proposed to decrease the complexity of the
+problem by excluding the decision-making process of the
+EV. The safety of the EV is guaranteed by theoretically
+proving the recursive feasibility of the SCMPC under the
+‘worst case’ scenario. To the best of the authors’ knowledge,
+no work has handled all the mentioned problems with an
+integrated SCMPC structure while proving the feasibility of
+the algorithm. The proposed method is evaluated for different
+HighD dataset scenarios, showing that EV performs safe and
+
+3344
+
+desirable maneuvers under the designed control architecture.
+II. CONTROL ARCHITECTURE
+The proposed control structure in Fig. 1 works as follows.
+First, considering the vehicles’ interaction, the TV’s mode
+states are predicted using IMM-KF, and then are used to
+produce all possible traffic scenarios. The high-probability
+scenarios are filtered and included in formulating the safety
+constraints of two SCMPCs along with the ‘worst case’
+scenario. Then, a control system consisting of ‘lane-keeping’
+and ‘lane-change’ modes is established. The control input
+with minimal cost is chosen in the decision-making module
+and applied to the EV.
+
+where ⋄ ∈ {VT, DK}. Denoting the sampling time as T , the
+discrete form of each policy mode at time k is
+#
+ " (⋄)
+
+ " (⋄) #
+Flon,k 04×3 zlon,k
+E
+zlon,k+1
+=
++ lon,k
++ωk ,
+(λ)
+(λ)
+zlat,k+1
+z
+lat,k
+0
+F
+Elat,k
+| {z } | 3×4 {z lat,k } | {z } | {z
+}
+zk+1
+
+xlon,k
+
+xlat,k
+
+where p∗,k , v∗,k , a∗,k are respectively the position, velocity, and acceleration in the corresponding direction, ∗ ∈
+{lon, lat}. The unknown reference variable rref,k , i.e., reference velocity vref,k or the reference time gap tgap,k , is also
+included in the longitudinal policy mode to be estimated.
+Therefore, the full state vector zk in each policy mode at
+time k is
+#⊤
+"
+xlon,k rref,k xlat,k
+(2)
+zk ≜ |
+{z
+} | {z } .
+zlon,k
+
+yk = I7×7 zk + νk ,
+
+(⊛)
+
+(⊛)
+
+(4b)
+
+where yk ∈ R7 and I7×7 are the measurement vector and
+observation matrix. ωk and νk are assumed to be normally
+distributed process noise and measurement noise, with the
+covariances Q and R. The longitudinal system matrices are
+
+
+T2
+0
+1
+T
+2
+(VT)
+(VT)
+(VT)
+2
+
+Klon,3
+T2
+Klon,2
+T2 
+
+0 1 − Klon,2 T
+(VT)
+T
+−
+2
+2
+2
+Flon,k = 
+,
+(VT) 
+(VT)
+0 −K (VT) T
+1 − Klon,3 T Klon,2 T
+lon,2
+0
+0
+0
+1
+(DK)
+Flon,k
+=
+
+K (DK) T 3
+1 − lon,1
+6
+
+(DK)
+ T − Klon,2 T 3
+
+6
+ 2
+(DK) 3
+ T − Klon,3 T
+ 2
+6
+
+−
+
+(DK) 2
+Klon,1
+T
+2
+K (DK) T 2
+1 − lon,2
+2
+K (DK) T 2
+T − lon,3
+2
+(DK)
+Klon,1
+vlead,k T 2
+−
+2
+
+−
+
+(DK)
+Klon,1
+vlead,k T 3
+
+6
+
+⊤
+
+(DK)
+T
+−Klon,1
+
+0
+
+(DK)
+T
+−Klon,2
+
+
+0
+
+ ,
+0
+
+
+(DK)
+T
+1 − Klon,3
+(DK)
+vlead,k T
+−Klon,2
+
+1
+
+and the LQR-related input matrices are
+(VT)
+Elon,k
+= 04×1 ,
+
+E (DK) =
+ lon,k
+(DK) 3
+
+Klon,1 T
+1
+ 6(DK) −
+ Klon,1 T 2
+
+2
+
+(DK)
+ Klon,1
+T
+
+(DK) 3
+Klon,2
+T
+−T
+6
+(DK) 2
+Klon,2
+T
+−1
+2
+(DK)
+T
+Klon,2
+
+(DK) 3
+2
+Klon,3
+T
+− T2
+6
+(DK) 2
+Klon,3
+T
+−T
+2
+(DK)
+Klon,3 T − 1
+
+0
+
+0
+
+0
+
+
+
+(LV)
+0 plon,k
+ v (LV) 
+lon,k 
+0 
+.
+
+(LV)
+
+0 alon,k 
+0
+0
+
+Consider the position p(λ) of the center line of the target lane
+λ, λ = 1, 2, 3. The lateral system and input matrices are
+
+
+K
+T3
+K
+T3
+K
+T3
+− lat,1
+− lat,2
+− lat,3
+6
+6
+6
+
+2
+(λ)
+K
+T2
+K
+T2 
+Flat,k = − Klat,1 T
+ , (5a)
+− lat,2
+− lat,3
+2
+2
+2
+−Klat,1 T −Klat,2 T −Klat,3 T − 1
+
+
+Klat,1 T 3 (λ)
+p
+
+ 6 2
+(λ)
+(5b)
+Elat,k =  Klat,1 T p(λ)  .
+2
+
+Klat,1 T p(λ)
+
+zlat,k
+
+Note that we use xk or zk to clarify the common or full
+state of a specific vehicle, where ⊛ ∈ {EV, TV, LV}. To
+make the policies closer to the driver’s real intention, two
+linear quadratic regulator (LQR)-based feedback controllers
+are included in longitudinal and lateral policy modes. The
+associated control gains are defined as follows:
+i⊤
+h
+(⋄)
+(⋄)
+(⋄)
+(⋄)
+(3a)
+Klon = Klon,1
+Klon,2 Klon,3 ,
+⊤
+
+Klat = Klat,1 Klat,2 Klat,3 .
+(3b)
+
+Ek
+
+(4a)
+
+Fig. 1: Schematic diagram of the proposed control structure
+III. SCENARIO GENERATION
+A. Intention-based Policy Mode
+In the longitudinal direction, the ‘velocity tracking’ (VT)
+and ‘distance keeping’ (DK) modes [14] are used. The
+vehicle tracks a reference velocity in VT while keeping a
+safe distance from its LV in DK. In the lateral direction,
+three modes corresponding to ‘lane 1’, ‘lane 2’, and ‘lane
+3’ represent the target lanes of the vehicles. Thus, the total
+number of modes M is 6.
+The common state vector xk in all modes at time k is
+"
+#⊤
+plon,k vlon,k alon,k plat,k vlat,k alat,k
+xk ≜ |
+{z
+} |
+{z
+} , (1)
+
+zk
+
+Fk
+
+B. Interaction-aware Estimation and Prediction
+Each vehicle’s state estimation and prediction are calculated in descending priority order based on vehicles’
+interactions. The priority criteria are (i) if two vehicles are
+in the same lane, the preceding one has higher priority (ii) if
+two vehicles are in different lanes, the one with the higher
+longitudinal progress over a specific horizon has higher
+priority [14].
+For the sake of clarity, a policy mode corresponds to
+one model of the IMM-KF in this work. In the IMM-KF,
+
+3345
+
+we consider the Markov jump linear system (4), where the
+transition probability from mode i to mode j is denoted
+as π (i|j) , and π (i|j) ∈ [0, 1], i, j ∈ {1, 2, ..., 6}. Since the
+reference parameters of the VT and DK modes are different,
+we mix individual common estimates and initialize each
+mode in the first step as:
+c(i) =
+
+M
+X
+
+(proj)−
+
+is modified in terms of ẑk
+and (8). The state estimation
+(proj)−
+, and its covariance are used
+error between ẑk− and ẑk
+(i)
+to augment the innovation residual ȳk and its covariance
+(i)
+(i)
+rk (i) as y̆k and r̃k . Then, the policy mode probability is
+updated based on the augmented matrices
+(i)⊤ (i)−1 (i)
+r̃k
+y̆k )
+,
+1/2
+(i)
+2πr̃k
+
+exp(− 12 y̆k
+
+(i)
+
+(j)
+π (j|i) µk−1 ,
+
+L̃k =
+
+(6a)
+
+j=1
+
+(i)
+
+c(i) L̃k
+(i)
+.
+µ̃k = PM
+(j) (j)
+j=1 c L̃k
+
+(j)
+
+π (j|i) µk−1
+,
+c(i)
+M
+X
+(j|i)− (j)−
+(i)−
+µk−1 x̂k−1 ,
+x̄k−1 =
+
+(j|i)−
+
+µk−1
+
+=
+
+(6b)
+(6c)
+
+j=1
+(i)−
+
+P̄k−1 =
+
+M
+X
+
+(j|i)−
+
+µk−1
+
+x̂−
+k =
+
++
+
+(6d)
+
+(j)−
+(i)−
+x̄k−1 − x̂k−1
+
+(9b)
+
+The final step is to mix state estimation and its covariance
+according to the updated probability of the individual mode
+
+h
+(j)−
+Pk−1
+
+j=1
+
+
+
+(9a)
+
+⊤ 
+
+(j)−
+(i)−
+,
+x̄k−1 − x̂k−1
+
+Pk− =
+
+M
+X
+i=1
+M
+X
+
+(i) (i)−
+
+µ̃k x̂k
+
+,
+
+(i)
+
+(i)−
+
+µ̃k [Pk
+
+(10a)
+(i)−
+
++ (x̂−
+k − x̂k
+
+(i)− ⊤
+
+)(x̂−
+k − x̂k
+
+) ].
+
+i=1
+
+(10b)
+
+(j|i)−
+
+where µk−1 is the mixing conditional mode probability,
+(j)−
+(j)−
+x̂k−1 , Pk−1 are the common state estimation and covari(j)−
+ance, which are part of the full state estimation ẑk−1 , and
+(j)−
+covariance Pk−1 . The fused common state estimation and
+(i)−
+(i)− (i)−
+(i)−
+covariance are x̄k−1 and P̄k−1 . z̄k−1 and P̄k−1 are fused full
+state estimation and covariance. Then, each mode is predicted
+and updated as
+(i)+
+
+(i)
+
+(i)−
+
+(i)
+
+ẑk−1 = Fk−1 z̄k−1 + Ek−1 ,
+
+(7a)
+
+(i)− (i)⊤
+(i)
+(i)+
+(i)
+Pk−1 = Fk−1 P̄k−1 Fk−1 + Qk−1 ,
+(i)
+(i)
+(i)+
+ỹk = yk − I7×7 ẑk−1 ,
+
+(7b)
+
+(i)
+(i)+ ⊤
+(i)
+rk = I7×7 Pk−1 I7×7
++ Rk ,
+(i)
+(i)+ ⊤
+(i) −1
+,
+Lk = Pk−1 I7×7
+rk
+(i) (i)
+(i)+
+(i)−
+ẑk = ẑk−1 + Lk ỹk ,
+(i)−
+(i)
+(i)+
+Pk = (I7×7 − Lk I7×7 )Pk−1 ,
+
+(7d)
+
+(i)+
+
+(7c)
+
+t
+X
+
+(7f)
+(7g)
+(i)+
+
+ϕ(t, δ)Eδ−1 ,
+
+C. Scenario Generation of TVs
+A scenario is defined as a tuple of motion maneuvers for
+all TVs. Assuming that the number of investigated TVs is
+V , then a total of M V possible scenarios can be generated.
+(n)
+µi is the probability of TV n with the policy mode i,
+i ∈ {1, 2, ..., 6}. Assuming statistical independence of each
+vehicle’s no-collision prediction over the prediction horizon,
+then the probability of the scenario s is calculated by
+Pr(s) =
+
+(7e)
+
+with the prior state estimate ẑk−1 and covariance Pk−1 ,
+(i)
+(i)
+the innovation residual ỹk and its covariance rk , Kalman
+(i)
+(i)−
+and
+gain Lk , and posterior predicted state estimate ẑk
+(i)−
+covariance Pk . The state prediction of each mode is
+ẑt|k = ϕ(t, 1)ẑk− +
+
+The updated state estimation is also modified in terms of an
+MIQP problem to guarantee safety over the whole prediction
+horizon. The readers are referred to [14] for more details.
+
+V
+Y
+
+(n)
+
+µi ,
+
+s = 1, ..., M V ,
+
+(11)
+
+n=1
+
+PM V
+where s=1 Pr(s) = 1. To have high-probability scenarios,
+scenarios with a probability less than a predefined threshold
+P are not considered. The probability of the remaining
+scenarios is normalized by
+Pr(s) =
+
+1−
+
+Pr(s)
+Pθ
+
+ζ=1 Pr(ζ)
+
+,
+
+s = 1, ..., M V − θ,
+
+(12)
+
+(8a)
+
+where θ is the total number of scenarios with probability less
+than P .
+
+(8b)
+
+IV. SCENARIO-BASED MODEL PREDICTIVE
+CONTROL
+
+δ=k+1
+
+(
+⊤ ⊤
+(Πt−1
+η=δ Fη )
+ϕ(t, δ) =
+I7×7 ,
+
+if t > δ
+,
+if t = δ
+
+where t = k + 1, ..., k + 1 + N , N is the prediction horizon.
+To obtain a no-collision prediction, a mixed integer quadratic
+programming (MIQP) problem is formulated to modify the
+(proj)−
+, where the safety constraints between
+state estimation ẑk
+the studied vehicle and other vehicles which have higher
+priority are considered. Note that the state estimation of
+each policy mode is still ẑk− , and only the state prediction
+
+Based on the predicted scenarios of the TVs, a feasible
+trajectory for the EV is calculated by solving a constrained
+finite-time optimal control problem (CFTOCP) in a moving
+horizon fashion. The objective of the optimization problem
+is to follow the planned reference trajectory with minimum
+effort and with the consideration of safety constraints, traffic
+rules, and driving comfort. The first computed control input
+of the CFTOCP is fed to the system at each time step.
+
+3346
+
+A. Vehicle Model
+The Jerk Model is used as the EV’s motion model in both
+longitudinal and lateral direction:
+ (EV)  
+  (EV)   1 3 
+p∗,k+1
+p∗,k
+Tp
+1 Tp 21 Tp 2
+ (EV)  
+ (EV)   61 2  (EV)
+Tp  v∗,k
+v∗,k+1  = 0 1
+ + 2 Tp j∗,k ,
+0 0
+1
+Tp |{z}
+a(EV)
+a(EV)
+∗,k+1
+∗,k
+{z
+}
+|
+{z } u(EV)
+|
+∗,k
+| {z }
+| {z }
+A
+
+x(EV)
+∗,k+1
+
+B
+
+x(EV)
+∗,k
+
+(13)
+with the prediction time step Tp , which differs from the
+sampling time step T of the IMM-KF in this paper. (13)
+can be rewritten as
+
+
+ 
+A
+03×3 (EV)
+B (EV)
+(EV)
+xk+1 =
+(14)
+xk +
+u .
+03×3
+A
+B k
+|
+|{z}
+{z
+}
+Ā
+
+tune-able positive definite weighting matrices. The feasible
+state sets X(EV) and X̆(EV) , and input set U(EV) and Ŭ(EV) are
+limited by appropriate constraints, as detailed below.
+Remark 1. If there is no LV in reality, it is assumed that
+there is an LV far away from the EV.
+Remark 2. During the lane change of the EV, we call the
+lane-keeping control mode deactivated when keeping the
+current lane is infeasible.
+C. Constraints
+1) State and input constraints: The EV’s motion state and
+action are limited by traffic rules and driving comfort. The
+lateral position is constrained by the lane bounds [lub , llb ]
+(EV)
+0 < vlon,k
+,
+
+B̄
+
+B. Scenario-based Model Predictive Controller
+The proposed SCMPC scheme has two control modes: (i)
+the EV stays in the current lane and keeps its velocity (ii)
+the EV switches to the target lane and keeps its velocity. For
+each control mode, a CFTOCP is solved for a corresponding reference trajectory. The decision-making module then
+selects the control mode with the lower cost.
+In addition to the generated scenarios, a so-called ‘worst
+case’ scenario is introduced to ensure the recursive feasibility
+of CFTOCP. In this scenario, the LV is assumed to decelerate
+with its minimum acceleration over the prediction horizon.
+We introduce two sequences of control inputs u(EV)
+, ..., u(EV)
+0
+N −1
+and ŭ(EV)
+, ..., ŭ(EV)
+0
+N −1 . The first input sequence is calculated to
+avoid collision between the EV and the LV/TVs under the
+generated scenarios, and used to evaluate the cost function
+with associated states x(EV)
+k . The second sequence is obtained
+by considering the safety constraints under the ‘worst case’
+scenario, with associated states x̆(EV)
+k , and the terminal set
+,
+detailed
+in
+the
+proof of recursive feaof the states X̆(EV)
+f
+sibility. The first computed inputs u(EV)
+and ŭ(EV)
+must be
+0
+0
+equal to guarantee the recursive feasibility. The CFTOCP is
+formulated as
+J=
+
+min
+
+(EV)
+u(EV)
+k ,xk+1
+
+N
+−1
+X
+k=0
+
+(EV)
+x(EV)
+k+1 − xref,k+1
+
+Q̄
+
++ u(EV)
+k
+
+(EV)
+(EV)
+s.t. x(EV)
+k+1 = f (xk , uk ), k = 0, 1, ..., N − 1,
+(EV)
+(EV)
+x̆(EV)
+k+1 = f (x̆k , ŭk ), k = 0, 1, ..., N − 1,
+(EV)
+xk ∈ X(EV) , x̆(EV)
+∈ X̆(EV) , k = 0, 1, ..., N − 1,
+k
+(EV)
+(EV)
+(EV)
+uk ∈ U , ŭk ∈ Ŭ(EV) , k = 0, 1, ..., N − 1,
+u(EV)
+= ŭ(EV)
+,
+0
+0
+(EV)
+x̆(EV)
+∈
+X̆
+,
+N
+f
+(EV)
+(EV)
+x0 = x̆0 = x(EV) (0).
+
+R̄
+
+, (15a)
+(15b)
+(15c)
+(15d)
+(15e)
+(15f)
+(15g)
+(15h)
+
+Here x(EV)
+ref,k+1 is the reference state based on the relevant
+control mode. In the lane-change mode, we consider the EV
+only changes one lane according to the real traffic situation,
+so the number of related reference trajectories depends on
+the current lane of the EV. Q̄ ∈ R6×6 and R̄ ∈ R2×2 are
+
+llb ≤ p(EV)
+lat,k ≤ lub ,
+
+(16a)
+
+(EV)
+(EV)
+a(EV)
+lon ≤ alon,k ≤ alon ,
+
+(EV)
+(EV)
+a(EV)
+lat ≤ alat,k ≤ alat ,
+
+(16b)
+
+(EV)
+(EV)
+≤ j lon ,
+≤ jlon,k
+j (EV)
+lon
+
+(EV)
+(EV)
+≤ j lat ,
+≤ jlat,k
+j (EV)
+lat
+
+(16c)
+
+where • and • denote the minimum and maximum values of
+the associated variables.
+2) Safety constraints: A safe distance between the EV
+and the preceding vehicles in the same lane is required:
+dk ≥ d,
+
+(17)
+
+and the safety distance d is computed by
+(EV)
+d = τ vlon,k
++ △d,
+
+(18)
+
+with the design parameters τ and △d. If the reference point
+of all vehicles is in their respective center, for example,
+(EV)
+(LV)
+, where l(EV) and l(LV) are the length
+choose △d ≥ l +l
+2
+of EV and LV. During the lane-change period, in addition
+to keeping a safe distance from the LVs in both the current
+and target lane, the EV should also maintain a safe distance
+with the TV behind it in the target lane. The required safety
+distance also satisfies (18). The safety constraint under the
+generated scenario is based on (18), while the safety distance
+for considering the ‘worst case’ scenario collapses to △d.
+D. Recursive Feasibility of the SCMPC
+Definition 1. (Recursive Feasibility) The SCMPC is recursively feasible if (17) always holds. Namely, in lane-keeping
+mode, a collision between the EV and the LV is always
+avoidable. In lane-change mode, no accident occurs between
+the EV and the other vehicles during the lane-change process,
+and then the EV remains safe in the target lane.
+If the safety constraints are met in the ‘worst case’ scenario, it means that the EV can manage any traffic situation
+under the SCMPC. This capability is denoted by a parameter
+called the minimal stopping horizon N , defined as follows.
+Definition 2. (Minimal Stopping Horizon) Given the initial
+(EV)
+and the minimal acceleration a(EV)
+velocity vlon,0
+lon of the EV,
+the minimal stopping horizon N ∈ N satisfies
+& (EV) '
+vlon,0
+N=
+,
+(19)
+|a(EV)
+lon |Tp
+
+3347
+
+where ⌈•⌉ is defined as the smallest integer that is not smaller
+than a real number •.
+If we choose the prediction horizon N ≥ N , the terminal
+set X̆f at the time t is
+h
+i⊤
+(EV)
+(EV) (EV)
+(EV)
+X̆f
+≜ {x̆N |t |x̆N |t = plon,N |t 0 0 p(λ) 0 0 },
+(20)
+(EV)
+where the stopping longitudinal position plon,N |0 of EV is
+(EV)
+determined by its initial position p(EV)
+lon,0 , initial velocity vlon,0
+and minimal acceleration a(EV)
+lon . The terminal lateral position
+of the EV is the position of the center line of the target
+lane p(λ) under the specific control mode. Based on the
+general traffic situation and rules, we make the following
+assumptions.
+Assumption 1. All vehicles only drive forward, and the EV
+is only responsible for the front collisions.
+
+⊤
+is one element of the
+Assumption 2. u(EV)
+= 0 0
+k
+feasible set Ŭ(EV) .
+The recursive feasibility of the SCMPC is then proved.
+Theorem 1. If SCMPC is initially feasible, and the prediction
+horizon N ≥ N , then the controller is recursively feasible
+based on Assumptions 1, 2.
+
+states during the simulation time. The designed control
+system directs the EV’s movement in subsequent time steps.
+A. Simulation Setup
+Fig. 2 gives the initial scenes of case studies. Table I
+shows the parameters used in both cases, including the whole
+simulation time Ts . Table II shows the initial mode states of
+vehicles with the proper units, and the length l and width w
+of vehicles in two cases. Note that we only consider the EV
+changes to lane 1 in the lane-change mode of the simulation.
+
+Fig. 2: The initial scenes for Case 1 (left) and Case 2 (right)
+
+TABLE I: Design parameters used in the simulation study
+
+Proof. Let
+two
+initial
+control
+inputs
+of
+the
+generated normal scenarios and the ‘worst case’
+(EV)
+(EV)
+(EV)
+(EV)
+and
+scenario
+be
+{u0|0 , u1|0 , ..., uN |0 , ..., uN |0 }
+(EV)
+
+(EV)
+
+(EV)
+
+(EV)
+
+{ŭ0|0 , ŭ1|0 , ..., ŭN |0 , ..., ŭN |0 }. Choose the second
+control
+sequence
+as
+initially
+feasible
+solution
+(EV)⋆
+(EV)⋆
+(EV)⋆
+(EV)⋆
+{ŭ0|0 , ŭ1|0 , ..., ŭN |0 , ..., ŭN |0 }, and its related
+(EV)⋆
+
+(EV)⋆
+
+(EV)⋆
+
+(EV)⋆
+
+state sequence is {x̆0|0 , x̆1|0 , ..., x̆N |0 , ..., x̆N |0 }. The
+(EV)⋆
+
+terminal state x̆N |0
+(EV)⋆
+
+apply ŭ0|0
+
+is determined according to (20). We
+
+to the system (14), and obtain
+(EV)
+
+x1
+
+(EV)
+
+= Āx0
+
+(EV)⋆
+
++ B̄ ŭ0|0
+
+(EV)⋆
+
+= x̆1|0 .
+
+(21)
+
+,
+
+
+where 0
+
+(EV)
+
+(EV)
+
+(EV)
+
+(22)
+
+V. SIMULATION AND DISCUSSION
+The presented method is assessed with one documentation
+(ID:01) of the HighD dataset [15], which records the motion
+states of 1047 vehicles in 900s with a sampling time of
+0.04s. We take two specific traffic situations as case studies,
+including the EV’s initial motion states and the TVs’ motion
+
+Parameter
+Value
+
+N
+15
+
+alon (m/s2 )
+−4.00
+
+(EV)
+
+(m/s2 )
+−4.00
+
+Parameter
+Value
+
+alat
+
+Parameter
+Value
+Parameter
+Value
+
+j lon (m/s2 )
+5.00
+τ (s)
+0.40
+
+Parameter
+Value
+
+pc
+(m)
+{22.98, 26.88, 31.3}
+
+Parameter
+EV
+TV1
+TV2
+
+(EV)
+
+{x2|1 , x3|1 , ..., xN +1|1 , ..., xN |1 , xN +1|1 } =
+(23)
+
+⊤
+(EV)⋆
+(EV)⋆
+(EV)⋆
+(EV)⋆
+(EV)⋆
+{x̆2|0 , x̆3|0 , ..., x̆N |0 , ..., x̆N |0 , Āx̆N |0 + B̄ · 0 0 },
+
+
+⊤
+(EV)⋆
+(EV)⋆
+= x̆N |0 . Both sequences
+where Āx̆N |0 + B̄ · 0 0
+are feasible for the MPC problem because they satisfy the
+dynamics and the constraints.
+
+T (s)
+0.04
+
+Parameter
+EV
+TV1
+TV2
+
+⊤
+0 ∈ Ŭ(EV) . The related state sequence is
+(EV)
+
+Ts (s)
+10.00
+
+(EV)
+
+(1),(2),(3)
+
+Tp (s)
+0.40
+(EV)
+
+(EV)
+
+alon (m/s2 )
+4.00
+
+(EV)
+
+j lon (m/s2 )
+−5.00
+
+(EV)
+
+j lat
+
+alat
+j lat
+
+(m/s2 )
+4.00
+
+(m/s2 )
+−4.00
+lub (m)
+33.80
+
+Klat
+[1.15, 3.39, 3.58]⊤
+
+(EV)
+
+(EV)
+
+(m/s2 )
+4.00
+llb (m)
+21.00
+
+(LV)
+
+alon (m/s2 )
+−3.00
+
+TABLE II: States initial values and vehicle parameters
+
+Then the following is a feasible solution for the MPC
+(EV)
+problem initialized at x1 :
+(EV)
+(EV)
+(EV)
+(EV)
+{u(EV)
+1|1 , u2|1 , ..., uN |1 , ..., uN −1|1 , uN |1 } =
+⊤
+(EV)⋆
+(EV)⋆
+(EV)⋆
+(EV)⋆ 
+{ŭ1|0 , ŭ2|0 , ..., ŭN |0 , ..., ŭN −1|0 , 0 0 }
+
+Parameter
+Value
+
+Case 1
+{plon,0 , vlon,0 , alon,0 , plat,0 , vlat,0 , alat,0 }
+{2.84, 34.8, 0.27, 25.65, −0.09, −0.01}
+{127.87, 32.74, 0.13, 21.52, −0.21, 0.2}
+{141.19, 23.04, 0.05, 25.42, 0.1, −0.03}
+Case 2
+{plon,0 , vlon,0 , alon,0 , plat,0 , vlat,0 , alat,0 }
+{181.5, 25.07, −0.29, 25.49, 0.09, −0.01}
+{151.54, 32.59, 0.28, 22.21, −0.27, 0.01}
+{201.31, 23.21, 0.17, 25.62, 0.17, −0.02}
+
+{l, w}
+{4.85, 2.02}
+{5.96, 2.32}
+{14.35, 2.5}
+{l, w}
+{4.14, 1.92}
+{4.75, 2.02}
+{9.2, 2.5}
+
+B. Simulation Results
+Figs. 3 and 8 show the open-loop trajectories of the EV
+over time, the closed-loop trajectory of the EV, and the TVs’
+trajectory in two cases.
+1) Case 1: The velocity profile of all vehicles over the
+entire sampling time is shown in Fig. 4. Fig. 5 displays
+the cost function value of two controllers. The cost of the
+SCMPC is set as an arbitrary big value when it is deactivated,
+
+3348
+
+like 5000. As Fig. 5 shows, between 0s and 7.6s, lanekeeping is the desirable maneuver. Between 0s and 4s, the
+EV keeps its velocity and then decelerates until around 7.6s
+to have a safe distance from TV2. After that, at 7.6s, the
+cost of changing lanes becomes lower, prompting the EV
+to initiate a lane-change maneuver. After about 1.5s, the
+lane-change maneuver succeeds. Then, the EV maintains a
+constant velocity in its new lane for the remaining time steps,
+while the lane change becomes too costly and impossible at
+around 11.8s. In particular, the increasing values between
+9.2s and 11.8s lead to a visual discontinuity in the lanechange cost-function curve, the largest of which reaches a
+value of 56000.
+
+Fig. 6: Traffic prediction at 5s in Case 1
+
+Fig. 7: Traffic prediction at 9s in Case 1
+
+2) Case 2: The vehicles’ motion trajectories, velocity
+profile, and the cost function value of two SCMPCs are
+displayed in Figs. 8, 9 and 10. From 0s to 2s, the EV maintains its speed under the control strategy, but the cost rises
+continuously. This is because it is impossible to maintain a
+safe distance from TV2, while consistently keeping a higher
+velocity throughout the prediction horizon. Since then, the
+EV starts to reduce its speed to the speed of TV2 until 4s,
+which accordingly leads to a decrease in the value of the cost
+function. Note that the lane-change becomes available after
+about 5s, before which we set its associated cost function
+value as 5000. After that, its cost remains higher than lanekeeping. Therefore, the EV stays in the current lane in the
+following time steps.
+
+Fig. 3: The motion trajectory of vehicles in Case 1
+
+Fig. 4: The velocity profile in Case 1
+
+Fig. 5: The cost function value of controllers in Case 1
+Fig. 8: The motion trajectory of vehicles in Case 2
+Fig. 6 and 7 illustrate traffic prediction results for Case
+1 at 5s and 9s. At 5s, three scenarios are generated: TV1
+performs a VT maneuver in lane 1 (black edge), or lane 2
+(blue edge), and TV2 performs VT maneuvers in lane 1 (red
+edge), or lane 2 (blue edge). The associated probabilities
+(1) (2)
+(1) (2)
+(1) (2)
+are {µ1 µ2 , µ2 µ1 , µ2 µ2 } = {0.241, 0.186, 0.573}.
+At 9s, TV1 may perform a VT maneuver in lane 2 (black
+edge), or lane 3 (magenta edge), and TV2 may perform a VT
+maneuver in lane 2 (black edge). The associated probabilities
+(1) (2)
+(1) (2)
+are {µ2 µ2 , µ3 µ2 } = {0.913, 0.087}.
+
+The traffic prediction results for Case 2 at 3s and 6s are
+shown in Figs. 11 and 12. At 3s, two scenarios are generated:
+TV1 performs a VT maneuver in lane 1 (black edge), or
+lane 2 (white edge), and TV2 performs a VT maneuver
+in lane 2 (black edge). The associated probabilities are
+(1) (2)
+(1) (2)
+{µ1 µ2 , µ2 µ2 } = {0.860, 0.140}. At 6s, three scenarios
+are generated: TV1 performs a VT maneuver in lane 1
+(black edge), and TV2 performs a VT maneuver in lane
+1 (black edge), lane 2 (white edge), or lane 3 (blue edge).
+
+3349
+
+of the SCMPC. The control input with lower cost among the
+lane-keeping and lane-change modes is applied to the system.
+Moreover, the system’s recursive feasibility is ensured by
+preventing collision between the EV and the LV in a ‘worst
+case’ scenario. The proposed algorithm is validated for two
+highway scenes from the HighD dataset. Simulation results
+demonstrate the capability of the proposed control method to
+perform safe maneuvers. Validating the proposed structure in
+a high-fidelity environment to include the reactions of TVs
+to the EV in time is the subject of future work.
+
+Fig. 9: The velocity profile in Case 2
+
+R EFERENCES
+
+Fig. 10: The cost function value of controllers in Case 2
+(1) (2)
+
+(1) (2)
+
+(1) (2)
+
+The related probabilities are {µ1 µ1 , µ1 µ2 , µ1 µ3 } =
+{0.130, 0.727, 0.143}.
+
+Fig. 11: Traffic prediction at 3s in Case 2
+
+Fig. 12: Traffic prediction at 6s in Case 2
+Simulation results of Cases 1 and 2 indicate that the EV
+executes safe maneuvers under the designed control structure
+while considering the interaction with other vehicles.
+VI. SUMMARY AND FUTURE WORK
+The paper investigates the interaction-aware state estimation of the vehicles using IMM-KF and represents the
+uncertain environment through related state prediction with
+probability. The generated scenarios, along with the ‘worst
+case’ scenario, are used to formulate the safety constraints
+
+[1] C. Gkartzonikas and K. Gkritza, “What have we learned? a review
+of stated preference and choice studies on autonomous vehicles,”
+Transportation Research Part C: Emerging Technologies, vol. 98, pp.
+323–337, 2019.
+[2] S. Lefèvre, D. Vasquez, and C. Laugier, “A survey on motion prediction and risk assessment for intelligent vehicles,” ROBOMECH
+journal, vol. 1, no. 1, pp. 1–14, 2014.
+[3] J. Zhou, B. Olofsson, and E. Frisk, “Interaction-aware moving target
+model predictive control for autonomous vehicles motion planning,”
+in 2022 European Control Conference (ECC), 2022, pp. 154–161.
+[4] G. Cesari, G. Schildbach, A. Carvalho, and F. Borrelli, “Scenario
+model predictive control for lane change assistance and autonomous
+driving on highways,” IEEE Intelligent transportation systems magazine, vol. 9, no. 3, pp. 23–35, 2017.
+[5] M. Bichi, G. Ripaccioli, S. Di Cairano, D. Bernardini, A. Bemporad,
+and I. V. Kolmanovsky, “Stochastic model predictive control with
+driver behavior learning for improved powertrain control,” in 49th
+IEEE conference on decision and control (CDC). IEEE, 2010, pp.
+6077–6082.
+[6] S. H. Nair, V. Govindarajan, T. Lin, Y. Wang, E. H. Tseng, and
+F. Borrelli, “Stochastic mpc with dual control for autonomous driving with multi-modal interaction-aware predictions,” arXiv preprint
+arXiv:2208.03525, 2022.
+[7] Y. Chen, U. Rosolia, C. Fan, A. Ames, and R. Murray, “Reactive
+motion planning with probabilisticsafety guarantees,” in Conference
+on robot learning. PMLR, 2021, pp. 1958–1970.
+[8] Y. Chen, U. Rosolia, W. Ubellacker, N. Csomay-Shanklin, and A. D.
+Ames, “Interactive multi-modal motion planning with branch model
+predictive control,” IEEE Robotics and Automation Letters, vol. 7,
+no. 2, pp. 5365–5372, 2022.
+[9] B. Ivanovic, A. Elhafsi, G. Rosman, A. Gaidon, and M. Pavone, “Mats:
+An interpretable trajectory forecasting representation for planning and
+control,” arXiv preprint arXiv:2009.07517, 2020.
+[10] M. A. Perez, J. D. Sudweeks, E. Sears, J. Antin, S. Lee, J. M. Hankey,
+and T. A. Dingus, “Performance of basic kinematic thresholds in the
+identification of crash and near-crash events within naturalistic driving
+data,” Accident Analysis & Prevention, vol. 103, pp. 10–19, 2017.
+[11] Y. He, B. Ciuffo, Q. Zhou, M. Makridis, K. Mattas, J. Li, Z. Li,
+F. Yan, and H. Xu, “Adaptive cruise control strategies implemented on
+experimental vehicles: A review,” IFAC-PapersOnLine, vol. 52, no. 5,
+pp. 21–27, 2019.
+[12] S. Magdici and M. Althoff, “Adaptive cruise control with safety
+guarantees for autonomous vehicles,” IFAC-PapersOnLine, vol. 50,
+no. 1, pp. 5774–5781, 2017.
+[13] X. Xu, X. Wang, X. Wu, O. Hassanin, and C. Chai, “Calibration and
+evaluation of the responsibility-sensitive safety model of autonomous
+car-following maneuvers using naturalistic driving study data,” Transportation research part C: emerging technologies, vol. 123, p. 102988,
+2021.
+[14] V. Lefkopoulos, M. Menner, A. Domahidi, and M. N. Zeilinger,
+“Interaction-aware motion prediction for autonomous driving: A multiple model kalman filtering scheme,” IEEE Robotics and Automation
+Letters, vol. 6, no. 1, pp. 80–87, 2020.
+[15] R. Krajewski, J. Bock, L. Kloeker, and L. Eckstein, “The highd
+dataset: A drone dataset of naturalistic vehicle trajectories on german
+highways for validation of highly automated driving systems,” in 2018
+21st International Conference on Intelligent Transportation Systems
+(ITSC), 2018, pp. 2118–2125.
+
+3350
+
+
